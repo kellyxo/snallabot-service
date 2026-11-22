@@ -1,10 +1,7 @@
 import MaddenDB from "../../db/madden_db";
 import { formatRecord } from "../../export/madden_league_types";
 
-/**
- * Returns message-ready matchups for the requested week of the latest season.
- * Records reflect the latest exported standings, not historical standings.
- */
+
 export async function getWeeklyGames(leagueId: string, week: number) {
   const [schedule, teams, standings] = await Promise.all([
     MaddenDB.getLatestWeekSchedule(leagueId, week),
